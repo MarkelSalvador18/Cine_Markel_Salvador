@@ -1,0 +1,33 @@
+
+EJERCICIO DE ENTREGA CINES:
+	CLASES:
+		-Taquillas
+		-Cine, tiene asientos
+		-Entrada
+		-Cola infinita
+		-Cliente
+		
+	
+	ESTADOS:
+		-Entrada, vendida, procesoVender, sinVender
+		-Cliente, dentro, fuera
+	
+	Entendimiento del ejercicio:
+		Tenemos un cine con 200 asientos
+		Se intentaran vender 200 entradas en 30 min
+		
+		VERSION 1
+		
+			Preguntas a responder con codigo:
+				-Cuantos clientes vieron la pelicula
+				-Cuantos clientes se quedaron sin entrada
+				-Cuanto tiempo cuesta vender las entradas
+		
+		Donde poner las reglas de carrera?
+			En la clase "colaInfinita"
+			y o en los estados
+			se pueden hacer con arrayList
+	
+
+
+
