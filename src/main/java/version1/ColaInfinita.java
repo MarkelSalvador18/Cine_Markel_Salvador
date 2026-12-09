@@ -1,6 +1,5 @@
 package version1;
 
-import java.util.List;
 import java.util.Random;
 
 public class ColaInfinita implements Runnable {
@@ -50,6 +49,14 @@ public class ColaInfinita implements Runnable {
 			}
 			
 
+	}
+
+	public int getCola() {
+		return cola;
+	}
+
+	public void venderEntrada() {
+		this.cola = this.cola -1;
 	}
 	
 	

@@ -8,10 +8,6 @@ public class Configuracion {
 	public static final int TIEMPO_MIN_VENTA = 20;
 	public static final int TIEMPO_MAX_VENTA = 30;
 	
-	//con esto consigo sacar un random por cada entrada que se venda
-	public static final double TIEMPO_DE_VENTA_POR_ENTRADA = Math.floor(Math.random() 
-			* (TIEMPO_MAX_VENTA - TIEMPO_MIN_VENTA + 1)) + TIEMPO_MIN_VENTA;
-	
 	//Cuenta atras de inicio de las taquillas
 	public static final long DURACION_30_MIN = Duration.ofMinutes(30).toMillis();
 
