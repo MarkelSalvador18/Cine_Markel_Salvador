@@ -16,7 +16,6 @@ public class Configuracion {
 	public static final long DURACION_30_MIN = Duration.ofMinutes(30).toMillis();
 
 	//Generar un random de clientes para que compren por minuto 
-	public static final long UN_MINUTO = 60 * 1000;
 	public static final int MIN_CLIENTES_POR_MINUTO = 10;
 	public static final int MAX_CLIENTES_POR_MINUTO = 15;
 
