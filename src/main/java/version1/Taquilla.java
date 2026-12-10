@@ -6,11 +6,13 @@ import java.util.concurrent.Semaphore;
 public class Taquilla implements Runnable {
 
 	private static int numeroEntradas;
+	private long tiempoParaVenderEntradas;
 	private ColaInfinita cola;
 	Semaphore semaforo = new Semaphore(1);
 	
 	public Taquilla() {
 		this.numeroEntradas = 0;
+		this.tiempoParaVenderEntradas = System.currentTimeMillis();
 	}
 	
 	@Override
@@ -39,9 +41,22 @@ public class Taquilla implements Runnable {
 				
 				e.printStackTrace();
 			}
-		
-		
-		
+			
 	}
+
+	public static int getNumeroEntradas() {
+		return numeroEntradas;
+	}
+
+	public static void setNumeroEntradas(int numeroEntradas) {
+		Taquilla.numeroEntradas = numeroEntradas;
+	}
+
+	public long getTiempoParaVenderEntradas() {
+		return tiempoParaVenderEntradas;
+	}
+	 
+
+	
 
 }

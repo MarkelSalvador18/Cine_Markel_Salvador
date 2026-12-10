@@ -15,7 +15,7 @@ public class ColaInfinita implements Runnable {
 
 	@Override
 	public void run() {
-		
+	
 		while (cerrarCine) {
 			crearClientes();
 		}
@@ -47,11 +47,9 @@ public class ColaInfinita implements Runnable {
 					e.printStackTrace();
 				}
 			}
-			
-
 	}
 
-	public int getCola() {
+	public int clientesSinEntrada() {
 		return cola;
 	}
 
