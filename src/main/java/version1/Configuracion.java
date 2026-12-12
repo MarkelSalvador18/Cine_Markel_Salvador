@@ -15,9 +15,6 @@ public class Configuracion {
 	public static final int MIN_CLIENTES_POR_MINUTO = 10;
 	public static final int MAX_CLIENTES_POR_MINUTO = 15;
 
-	int aniadirClientes = ThreadLocalRandom.current().nextInt(
-			MIN_CLIENTES_POR_MINUTO,
-			MAX_CLIENTES_POR_MINUTO +1);
 	
 	//Configuracion para las entradas
 	public static final int NUM_ENTRADAS = 200;
