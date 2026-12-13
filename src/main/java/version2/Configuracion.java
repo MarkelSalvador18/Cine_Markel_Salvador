@@ -15,7 +15,7 @@ public class Configuracion {
 	public static final int MIN_CLIENTES_POR_MINUTO = 10;
 	public static final int MAX_CLIENTES_POR_MINUTO = 15;
 
-	//Configuracion para las entradas
+	//Configuracion para la version 2
 	public static final int NUM_ENTRADAS = 200;
 	
 	public static final int NUM_TAQUILLAS = 2;
