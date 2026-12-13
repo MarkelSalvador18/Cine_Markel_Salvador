@@ -8,9 +8,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class Cine {
 	
-	private static ColaInfinita colaInfinita;
-	private static Taquilla taquilla;
+	private static List<ColaInfinita> colaInfinita = new ArrayList<>();
+	private static List<Taquilla> taquillas = new ArrayList<>();
 	
+	public static int[] colas;
+	public static Semaphore[] semaforos;
 	public static List<Thread> hilos = new ArrayList<>();
 	
 	public static void main(String[] args) {
@@ -19,31 +21,39 @@ public class Cine {
 		generarTaquillas();
 		
 		long tiempoInicio = System.currentTimeMillis();
-		long tiempoTranscurrido = System.currentTimeMillis() - tiempoInicio;
+		long tiempoTranscurrido = 0;
 		
-		if (tiempoTranscurrido >= Configuracion.DURACION_30_MIN) {
-			System.out.println("Han pasado " + (tiempoTranscurrido / Configuracion.DIVISOR_1000_PARA_SACAR_SEGUNDOS) + " segundos");
-			cerrarHilos();
-			colaInfinita.setCerrarCine(true);
+		while (tiempoTranscurrido < Configuracion.DURACION_30_MIN &&
+					Taquilla.getNumeroEntradas() < Configuracion.NUM_ENTRADAS) {
+		
+			tiempoTranscurrido = System.currentTimeMillis() - tiempoInicio;
 		}
-		
+		cerrarHilos();
+		int clientesSinEntrada = colaInfinita.get(0).clientesSinEntrada();
 		System.out.println("Clientes con entrada: " + Taquilla.getNumeroEntradas());
-		System.out.println("Clientes sin entrada: "+ colaInfinita.clientesSinEntrada());
-		System.out.println("Tiempo de tardanza de hilos: " + (taquilla.getTiempoParaVenderEntradas()));
+		System.out.println("Clientes sin entrada: "+ clientesSinEntrada);
+		
+		long tiempoTaquillas = 0;
+		for (Taquilla t : taquillas) {
+			tiempoTaquillas += t.getTiempoParaVenderEntradas();
+		}
+		System.out.println("Tiempo de tardanza de hilos: " + (tiempoTaquillas));
 		
 	}
 	
 	public static void generarColas() {
 		
-		AtomicInteger[] colas = new AtomicInteger[Configuracion.NUM_COLAS];
-		Semaphore[] semaforos = new Semaphore[Configuracion.NUM_COLAS];
+		colas = new int[Configuracion.NUM_COLAS];
+		semaforos = new Semaphore[Configuracion.NUM_COLAS];
 		
 		for (int i = 0; i < Configuracion.NUM_COLAS; i++) {
-			colas[i] = new AtomicInteger(0);
+			colas[i] = 0;
 			semaforos[i] = new Semaphore(1);
 			
-			colaInfinita = new ColaInfinita(colas, semaforos);
-			Thread hilo = new Thread(colaInfinita);
+			ColaInfinita ci = new ColaInfinita(colas, semaforos);
+			colaInfinita.add(ci);
+			
+			Thread hilo = new Thread(ci);
 			hilos.add(hilo);
 			hilo.start();
 		}
@@ -52,8 +62,10 @@ public class Cine {
 	
 	public static void generarTaquillas() {
 		for (int i = 0; i < Configuracion.NUM_TAQUILLAS; i++) {
-			taquilla = new Taquilla();
-			Thread hilo = new Thread(taquilla);
+			Taquilla t = new Taquilla(colas, semaforos);
+			taquillas.add(t);
+			
+			Thread hilo = new Thread(t);
 			hilos.add(hilo);
 			hilo.start();
 		}
@@ -61,8 +73,11 @@ public class Cine {
 	}
 	
 	public static void cerrarHilos() {
-		for (Thread h: hilos) {
-			h.interrupt();
+		for (ColaInfinita g : colaInfinita) {
+			g.detener();
+		}
+		for (Taquilla t : taquillas) {
+			t.detener();
 		}
 	}
 }
