@@ -1,5 +1,8 @@
 package version2;
 
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class Cine {
 
 	public static void main(String[] args) {
@@ -7,13 +10,17 @@ public class Cine {
 		generarColas();
 		generarTaquillas();
 		
-		
-		
 	}
 	
 	public static void generarColas() {
+		AtomicInteger[] colas = new AtomicInteger[Configuracion.NUM_COLAS];
+		Semaphore[] semaforos = new Semaphore[Configuracion.NUM_COLAS];
+		
 		for (int i = 0; i < Configuracion.NUM_COLAS; i++) {
-			ColaInfinita colaInfinita = new ColaInfinita();
+			colas[i] = new AtomicInteger(0);
+			semaforos[i] = new Semaphore(1);
+			
+			ColaInfinita colaInfinita = new ColaInfinita(colas, semaforos);
 			Thread hilo = new Thread(colaInfinita);
 			hilo.start();
 		}

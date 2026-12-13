@@ -2,20 +2,22 @@ package version2;
 
 import java.util.Random;
 import java.util.concurrent.Semaphore;
+import java.util.concurrent.atomic.AtomicInteger;
 
-import version1.Configuracion;
 
 public class ColaInfinita implements Runnable{
 
-	private int cola;
-	private boolean cerrarCine;
-	Semaphore semaforo = new Semaphore(10);
+	private AtomicInteger[] colas;
+	private Semaphore[] semaforos;
+	private volatile boolean cerrarCine;
 	
-	public ColaInfinita() {
-		this.cola = 0;
-		this.cerrarCine = false;
+	
+	public ColaInfinita(AtomicInteger[] colas, Semaphore[] semaforos) {
+		this.colas = colas;
+		this.semaforos = semaforos;
 	}
 	
+	int colaElegida;
 	
 	@Override
 	public void run() {
@@ -27,20 +29,25 @@ public class ColaInfinita implements Runnable{
 		int tiempoPorCliente = 60000 / clientes;
 			
 			for (int i = 0; i < clientes; i++) {
+				
 				try {
 					Thread.sleep(tiempoPorCliente);
-					semaforo.acquire();
-					cola = cola +1;
-					semaforo.release();
+					
+					colaElegida = r.nextInt(colas.length);
+					
+					semaforos[colaElegida].acquire();
+					
+					if(colas[colaElegida].get() < Configuracion.NUM_PERSONAS_POR_COLA) {
+						colas[colaElegida].incrementAndGet();
+						
+					}
+					semaforos[colaElegida].release();
 				} catch (InterruptedException e) {
 					
 					e.printStackTrace();
 				}
 			}
-		
 	}
-	
-	
 	
 	public boolean isCerrarCine() {
 		return cerrarCine;
@@ -50,10 +57,8 @@ public class ColaInfinita implements Runnable{
 		this.cerrarCine = cerrarCine;
 	}
 
+	public void venderEntrada() {
+		this.colas[colaElegida].decrementAndGet();
+	}
 
-
-
-
-
-	
 }
