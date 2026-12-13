@@ -49,6 +49,14 @@ public class ColaInfinita implements Runnable{
 			}
 	}
 	
+	public int clientesSinEntrada() {
+		int personasSinEntrada = 0;
+		for (int i = 0; i < colas.length; i++) {
+			personasSinEntrada = personasSinEntrada + colas[i].get();
+		}
+		return personasSinEntrada;
+	}
+	
 	public boolean isCerrarCine() {
 		return cerrarCine;
 	}
