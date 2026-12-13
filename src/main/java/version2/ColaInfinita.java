@@ -38,13 +38,11 @@ public class ColaInfinita implements Runnable{
 
 					int colaElegida = r.nextInt(colas.length);
 					semaforos[colaElegida].acquire();
-					try {
-						if (colas[colaElegida] < Configuracion.NUM_PERSONAS_POR_COLA) {
-							colas[colaElegida]++;
-						}
-					} finally {
-						semaforos[colaElegida].release();
+					
+					if (colas[colaElegida] < Configuracion.NUM_PERSONAS_POR_COLA) {
+						colas[colaElegida]++;
 					}
+					semaforos[colaElegida].release();
 				} catch (InterruptedException e) {
 					e.printStackTrace();
 					Thread.currentThread().interrupt();
