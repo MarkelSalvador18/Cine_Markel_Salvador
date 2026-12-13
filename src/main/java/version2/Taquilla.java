@@ -3,7 +3,6 @@ package version2;
 import java.util.Random;
 import java.util.concurrent.Semaphore;
 
-import version1.Configuracion;
 
 public class Taquilla implements Runnable {
 
@@ -55,6 +54,10 @@ public void recogerClientes() {
 	}
 
 	public long getTiempoParaVenderEntradas() {
+		long tiempo = 0;
+		for (int i = 0; i < Configuracion.NUM_TAQUILLAS; i++) {
+			tiempo = tiempo + tiempoParaVenderEntradas;
+		}
 		return tiempoParaVenderEntradas;
 	}
 }
