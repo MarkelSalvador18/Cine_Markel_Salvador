@@ -1,7 +1,6 @@
 package version2;
 
 import java.time.Duration;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class Configuracion {
 
@@ -17,11 +16,8 @@ public class Configuracion {
 
 	//Configuracion para la version 2
 	public static final int NUM_ENTRADAS = 200;
-	
 	public static final int NUM_TAQUILLAS = 2;
-	
 	public static final int NUM_COLAS = 4;
-	
 	public static final int NUM_PERSONAS_POR_COLA = 10;
 	
 }
